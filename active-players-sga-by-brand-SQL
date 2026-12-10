@@ -1,0 +1,20 @@
+-- DBAC-2508 Active players - SGA (MySQL)
+-- Active players under the SGA licence (Swedish Gambling Authority, license.code = 'SGA'),
+-- counted by brand (site) and franchise.
+-- Active = current player status OPEN; test players and removed accounts excluded.
+SELECT
+    s.name                AS brand,
+    f.id                  AS franchise_id,
+    f.name                AS franchise,
+    COUNT(*)              AS active_players
+FROM player p
+JOIN player_status ps ON ps.id = p.player_status_id
+JOIN franchise f      ON f.id = p.franchise_id
+JOIN license l        ON l.id = f.license_id
+JOIN site s           ON s.id = f.site_id
+WHERE l.code = 'SGA'
+  AND ps.code = 'OPEN'
+  AND COALESCE(p.is_test_player, 0) = 0
+  AND COALESCE(p.removed, 0) = 0
+GROUP BY s.name, f.id, f.name
+ORDER BY s.name, active_players DESC;
