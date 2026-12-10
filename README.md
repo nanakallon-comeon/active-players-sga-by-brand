@@ -19,3 +19,5 @@ Hajper	48	SWEDEN (hajper)	8,450
 lyllo	35	SWEDEN (lyllo)	8,463
 Reviant	98	SWEDEN (Reviant)	453
 Snabbare	44	SWEDEN (Snabbare)	50,447
+
+Database: Run on the retention MySQL database (read-only access), 2026-12-10.
